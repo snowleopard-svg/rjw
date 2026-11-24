@@ -13,7 +13,7 @@
 </head>
 
 <body>
-
+    <script src="jobboard.js"></script>
     <h1 id="page-title">Available Jobs</h1>
 
    <section id="search-section">
@@ -63,7 +63,7 @@
             placeholder="Minimum Salary"
         >
 
-        <button id="clear-filters-btn" type="reset">
+        <button id="clear-filters-btn" type="reset" onclick="clearFilters()">
             Clear Filters
         </button>
 
@@ -71,7 +71,7 @@
 
 </section>
 
-    <div id="job-container">
+    <div id ="job-container">
 
         <div id="job-card-example" class="job-card">
             <h2 id="job-title-example">Example</h2>
@@ -96,69 +96,22 @@
             </button>
         </div>
 
-        <div id="job-card-example" class="job-card">
-            <h2 id="job-title-example">Example</h2>
-
-            <p id="company-info">
-                <strong id="company-label">Company:</strong>
-                Microsoft
-            </p>
-
-            <p id="location-info">
-                <strong id="location-label">Location:</strong>
-                Toronto
-            </p>
-
-            <p id="salary-info">
-                <strong id="salary-label">Salary:</strong>
-                $90,000
-            </p>
-
-            <button id="apply-btn">
-                Apply
-            </button>
-        </div> 
-
-        
-        <div id="job-card-example" class="job-card">
-            <h2 id="job-title-example">Example</h2>
-
-            <p id="company-info">
-                <strong id="company-label">Company:</strong>
-                Microsoft
-            </p>
-
-            <p id="location-info">
-                <strong id="location-label">Location:</strong>
-                Toronto
-            </p>
-
-            <p id="salary-info">
-                <strong id="salary-label">Salary:</strong>
-                $90,000
-            </p>
-
-            <button id="apply-btn">
-                Apply
-            </button>
-        </div>
-
-            <script src="whateverscript.js"></script>
+ <div id="job-container">
+            <?php 
+                include "jobs.php"; 
+            ?>
     </div>
 
     <h2 id="post-job-heading">
-        Don't see your job? You can add it here
+        Don't see your job? You can add it <a href="#" id="postajob" onclick="openpostform()">Here</a>
     </h2>
 
-    <button id="openBtn">
-        Post a Job
-    </button>
 
     <div id="popup" class="popup">
 
         <div id="popup-content" class="popup-content">
 
-            <span id="closeBtn">✖</span>
+            <span id="closeBtn"><button onclick="closepopup()">X</button></span>
 
             <h2 id="popup-title">
                 Post a New Job
@@ -190,8 +143,13 @@
                 </div>
                 
                 <div class="postjob">
+                    <input type="text" id="reflink" placeholder="Refrence Link">
+                </div>
+                
+                <div class="postjob">
                     <textarea id="description" placeholder="Job Description"></textarea>
                 </div>
+                
                 
                 <div class="postjob">
                     <button id="submit-job-btn" type="submit">Submit Job</button>
@@ -223,7 +181,7 @@
         </div>
 
     </div>
-
+   
     
 
 </body>

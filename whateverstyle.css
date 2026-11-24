@@ -89,11 +89,7 @@ padding-top: 5%;
     padding: 15px;
     background-color: white;
 }
-.postjob{
-    padding: 5px;
-    display: block;
-    margin: 10px auto;
-}
+
 #post-job-heading{
     text-align: center;  
     padding: 2%;    
@@ -120,5 +116,58 @@ padding-top: 5%;
 body {
     margin: 0;
 }
+.popup{
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
 
+    background-color: rgba(0, 0, 0, 0.5);
+
+    
+}
+#popup-title{
+    width: fit-content;
+    height:fit-content;
+    background-color: white;   
+}
+.postjob{
+    border-color: red;
+}
+.jobform{
+    border-color: red;
+    background-color: rebeccapurple;
+}
+.popupcontent{
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+#jobForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+.popup-content {
+    position: relative;
+}
+
+#closeBtn {
+    position: absolute;
+    top: 10px;
+    left: 160px;
+}
+.popup {
+    display: none;
+}
