@@ -1,0 +1,10 @@
+.job-card{
+    background-color: blue;
+    -webkit-text-fill-color: yellow;
+}
+#salary-info{
+    background-color: aquamarine;
+}
+#moo {
+    background-color: blue;
+}
