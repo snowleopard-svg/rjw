@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RJW Career Platform - Home</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">RJW Career Platform</div>
+    <nav class="nav-links">
+      <a href="shell.html" class="nav-link nav-link--active">Home</a>
+      <a href="resume.html" class="nav-link">Resume Builder</a>
+      <a href="../php/jobboard.php" class="nav-link">Job Board</a>
+      <a href="tracker.html" class="nav-link">Application Tracker</a>
+    </nav>
+  </header>
+
+  <div class="dashboard">
+    <main class="dashboard-main">
+      <!-- Welcome Hero -->
+      <section class="welcome">
+        <h1>Welcome to the RJW Career Platform.</h1>
+        <p>Your all-in-one hub to build your resume, find opportunities, and track applications.</p>
+      </section>
+
+      <!-- Main Feature Cards -->
+      <div class="cards-grid">
+        <!-- Resume Dashboard Card -->
+        <article class="feature-card">
+          <h2>Resume Dashboard</h2>
+
+          <div class="resume-preview-box" id="resume-preview-box">
+            <div class="preview-header">
+              <strong class="preview-name">Name</strong>
+              <span class="preview-contact">City, Province • email@example.com</span>
+            </div>
+            <div class="preview-section">
+              <div class="preview-section-title">Summary</div>
+              <div class="preview-line"></div>
+              <div class="preview-line preview-line--short"></div>
+            </div>
+            <div class="preview-section">
+              <div class="preview-section-title">Experience</div>
+              <div class="preview-line"></div>
+              <div class="preview-line"></div>
+              <div class="preview-line preview-line--short"></div>
+            </div>
+            <div class="preview-section">
+              <div class="preview-section-title">Education</div>
+              <div class="preview-line"></div>
+              <div class="preview-line preview-line--short"></div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <a href="resume.html" class="action-btn">
+              <span class="btn-title">Edit Resume</span>
+              <span class="btn-tag">resume.html</span>
+            </a>
+
+            <button type="button" class="action-btn" id="preview-modal-btn">
+              <span class="btn-title">Preview Full</span>
+              <span class="btn-tag">larger preview</span>
+            </button>
+          </div>
+        </article>
+
+        <!---------------------------------------------------------- Job Board Card ---------------------------------------------------------->
+        <article class="feature-card feature-card--job">
+          <div class="job-icon" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="10" width="28" height="36" rx="3" fill="#93c5fd" stroke="#1e293b" stroke-width="2.5"/>
+              <line x1="26" y1="18" x2="42" y2="18" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+              <line x1="26" y1="24" x2="42" y2="24" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+              <line x1="26" y1="30" x2="35" y2="30" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="27" cy="34" r="10" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+              <line x1="20" y1="41" x2="12" y2="49" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>Job Board</h2>
+          <a href="../php/jobboard.php" class="primary-btn">Go</a>
+        </article>
+      </div>
+    </main>
+
+    <!--------------------------------------------------------- Application Tracker Sidebar --------------------------------------------------->
+    <aside class="tracker-sidebar">
+      <section class="tracker-summary">
+        <h2>Application Tracker Summary</h2>
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-label">Total Applications:</span>
+            <span class="stat-number" id="stat-total">45</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Active Interviews:</span>
+            <span class="stat-number" id="stat-interviews">3</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Offers Pending:</span>
+            <span class="stat-number" id="stat-offers">1</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="recent-activity">
+        <h3>Recent Activity</h3>
+        <div class="activity-list" id="recent-activity-list">
+          <article class="activity-card">
+            <h4>Software Engineer - Google</h4>
+            <p>Status: Interview</p>
+            <p class="activity-date">Date Added: 3 days ago</p>
+          </article>
+
+          <article class="activity-card">
+            <h4>Product Manager - Meta</h4>
+            <p>Status: Applied</p>
+            <p class="activity-date">Date Added: 5 days ago</p>
+          </article>
+
+          <article class="activity-card">
+            <h4>UX Designer - Amazon</h4>
+            <p>Status: Offer</p>
+            <p class="activity-date">Date Added: 7 days ago</p>
+          </article>
+        </div>
+      </section>
+
+      <a href="tracker.html" class="action-btn sidebar-cta">
+        <span class="btn-title">View Full Tracker</span>
+        <span class="btn-tag">tracker.html</span>
+      </a>
+    </aside>
+  </div>
+
+  <script src="../javaScript/shell.js"></script>
+</body>
+</html>
