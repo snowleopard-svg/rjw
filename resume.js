@@ -26,12 +26,12 @@ document.addEventListener("DOMContentLoaded", function () {
         phone: /^[0-9]{3}-[0-9]{3}-[0-9]{4}$/,
         city: /^[^,]+,\s?[A-Za-z]{2,}$/,
         linkedin: /^https?:\/\/(www\.)?linkedin\.com\/in\/[A-Za-z0-9_%\-]+\/?$/,
-        github: /^https?:\/\/(www\.)?igithub\.com\/[A-Za-z0-9\-]+\/?$/,
+        github: /^https?:\/\/(www\.)?github\.com\/[A-Za-z0-9\-]+\/?$/,
         url: /^https?:\/\/[A-Za-z0-9.\-]+\.[A-Za-z]{2,}(\/.*)?$/
     };
 
 
-    /*  SMALL HELPERS  */
+    /* ============ SMALL HELPERS ============ */
 
     // value of a single field, without spaces at the start or end
     function value(id) {
@@ -86,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    /*  1. LIVE PREVIEW  */
+    /* ============ 1. LIVE PREVIEW ============ */
 
     // fill one element, or show the gray placeholder if there is nothing to show
     function setText(element, text, placeholder) {
@@ -223,7 +223,8 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("input", updatePreview);
 
     // when the user edits a field that was marked wrong, remove its red border and message
-    form.addEventListener("input", function (e) {
+    // (also on "change", because browser autofill and paste sometimes only send that one)
+    function clearFieldProblem(e) {
         if (e.target.classList.contains("resume-invalid")) {
             e.target.classList.remove("resume-invalid");
             const message = e.target.parentNode.querySelector(".resume-error");
@@ -231,11 +232,13 @@ document.addEventListener("DOMContentLoaded", function () {
                 message.parentNode.removeChild(message);
             }
         }
-    });
+    }
+    form.addEventListener("input", clearFieldProblem);
+    form.addEventListener("change", clearFieldProblem);
     form.addEventListener("change", updatePreview);
 
 
-    /*  2. ADD / REMOVE ENTRIES  */
+    /* ============ 2. ADD / REMOVE ENTRIES ============ */
 
     // number the entries again: School 1, School 2 ...
     function renumber(box) {
@@ -291,11 +294,24 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Clear form button: ask first (confirm), then reset everything
-    document.querySelector("#resumeClearBtn").addEventListener("click", function () {
-        if (!confirm("Clear everything you have typed?")) {
+    // Clear form button: the first click asks "are you sure?", the second click clears
+    const clearBtn = document.querySelector("#resumeClearBtn");
+    let clearArmed = false;
+
+    function disarmClear() {
+        clearArmed = false;
+        clearBtn.textContent = "Clear form";
+    }
+    form.addEventListener("input", disarmClear);       // typing cancels the question
+    clearBtn.addEventListener("blur", disarmClear);    // so does clicking somewhere else
+
+    clearBtn.addEventListener("click", function () {
+        if (!clearArmed) {
+            clearArmed = true;
+            clearBtn.textContent = "Click again to erase everything";
             return;
         }
+        disarmClear();
         form.reset();
         for (let box of document.querySelectorAll(".resume-entries")) {
             const entries = box.querySelectorAll(".resume-entry");
@@ -308,7 +324,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    /*  3. VALIDATION  */
+    /* ============ 3. VALIDATION ============ */
 
     function clearProblems() {
         for (let message of form.querySelectorAll(".resume-error")) {
@@ -346,7 +362,7 @@ document.addEventListener("DOMContentLoaded", function () {
             problems.push({ field: field, message: message, where: where || "" });
         }
 
-        // ---- personal information: required + format ----
+        //  personal information: required + format 
         const name = document.getElementById("resumeName");
         if (name.value.trim().length < 2 || name.value.trim().length > 60) {
             problem(name, "Enter your full name (2 to 60 characters).");
@@ -377,13 +393,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // ---- summary: length check ----
+        //  summary: length check 
         const summary = document.getElementById("resumeSummary");
         if (summary.value.trim().length < 30 || summary.value.trim().length > 600) {
             problem(summary, "Write 30 to 600 characters (two or three sentences).");
         }
 
-        // ---- education: first school required, extra ones only if started ----
+        //  education: first school required, extra ones only if started 
         const schools = document.querySelectorAll("#resumeEducationEntries .resume-entry");
         for (let i = 0; i < schools.length; i++) {
             const entry = schools[i];
@@ -411,7 +427,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // ---- experience: optional, but a started job needs company, role and start ----
+        //  experience: optional, but a started job needs company, role and start 
         const jobs = document.querySelectorAll("#resumeExperienceEntries .resume-entry");
         for (let i = 0; i < jobs.length; i++) {
             const entry = jobs[i];
@@ -437,7 +453,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // ---- projects ----
+        //  projects 
         const projects = document.querySelectorAll("#resumeProjectEntries .resume-entry");
         for (let i = 0; i < projects.length; i++) {
             const entry = projects[i];
@@ -458,20 +474,20 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        // ---- skills ----
+        //  skills 
         const skills = document.getElementById("resumeSkills");
         if (skills.value.length > 300) {
             problem(skills, "Keep your skills under 300 characters.");
         }
 
-        // ---- every one-line field: at most 200 characters (the size of the database column) ----
+        //  every one-line field: at most 200 characters (the size of the database column) 
         for (let field of form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="url"]')) {
             if (field.value.length > 200 && !field.classList.contains("resume-invalid")) {
                 problem(field, "Keep this under 200 characters.");
             }
         }
 
-        // ---- result ----
+        //  result 
         if (problems.length > 0) {
             e.preventDefault();          // stop the form from being sent
             showProblems(problems);
@@ -487,4 +503,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // draw the preview once when the page opens
     updatePreview();
+
+    // everything started fine, so hide the "JavaScript is not running" warning
+    document.getElementById("resumeJsWarning").style.display = "none";
 });
