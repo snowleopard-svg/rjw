@@ -1,18 +1,117 @@
-#job-container {
+#job-container,
+.admin-container{
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    max-width: 1000px;
-    margin: 0 auto;
-    
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    padding: 10px;
 }
 
-.job-card {
+.job-card{
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.1);
+}
+
+.job-title {
+    margin-top: 0;
+    color: #2563eb;
+}
+.admin-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    border-left: 5px solid #3b82f6;
     
-    border: 10% solid #ccc;
-    padding: 10%;
-    border-radius: 5%;
-    background-color: antiquewhite;
+}
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.admin-actions button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+/* Approve */
+.approve-btn {
+    background: #22c55e;
+}
+
+.approve-btn:hover {
+    background: #16a34a;
+    transform: translateY(-2px);
+}
+
+/* Reject */
+.reject-btn {
+    background: #f59e0b;
+}
+
+.reject-btn:hover {
+    background: #d97706;
+    transform: translateY(-2px);
+}
+
+/* Edit */
+.edit-btn {
+    background: #3b82f6;
+}
+
+.edit-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* Delete */
+.delete-btn {
+    background: #ef4444;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+.company-info,
+.location-info,
+.salary-info {
+    margin: 10px 0;
+}
+
+.job-description {
+    margin-top: 15px;
+    color: #555;
+}
+
+.job-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.apply-btn,
+.edit-btn,
+.delete-btn {
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+}
+
+.apply-btn {
+    background: #2563eb;
 }
 #page-title{
 text-align: center;  
@@ -20,36 +119,31 @@ padding: 2%;
 padding-top: 5%;
 }
 #search-section {
+    max-width: 1200px;
+    margin: 20px auto;
     padding: 20px;
-    background-color: #f4f4f4;
-    border-radius: 8px;
-    margin-bottom: 20px;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
 }
 
 #search-bar-container {
     display: flex;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 #keyword-search {
     flex: 1;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
 
-#search-btn {
-    padding: 10px 20px;
-    background-color: #0077cc;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
+    padding: 12px 15px;
 
-#search-btn:hover {
-    background-color: #005fa3;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    font-size: 16px;
 }
 
 #advanced-filters {
@@ -60,22 +154,56 @@ padding-top: 5%;
 
 #advanced-filters select,
 #advanced-filters input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    padding: 12px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    min-width: 150px;
+}
+
+#minimum-salary {
+    width: 180px;
+}
+
+#search-btn {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #2563eb;
+    color: white;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+#search-btn:hover {
+    background: #1d4ed8;
 }
 
 #clear-filters-btn {
-    padding: 10px 15px;
+    padding: 12px 20px;
+
     border: none;
-    background-color: #888;
+    border-radius: 8px;
+
+    background: #6b7280;
     color: white;
-    border-radius: 5px;
+
     cursor: pointer;
+
+    font-weight: 600;
+
+    transition: 0.2s;
 }
 
 #clear-filters-btn:hover {
-    background-color: #666;
+    background: #4b5563;
 }
 #tracker-container{
     position: fixed;
@@ -91,83 +219,102 @@ padding-top: 5%;
 }
 
 #post-job-heading{
-    text-align: center;  
-    padding: 2%;    
-}
-#navbar{
-    position: fixed;
-    background-color: antiquewhite;
-    background-attachment: fixed;
-    top: 0;
-    left: 0;
+        position: fixed;
 
-    width: 100%;
-    padding: 20px;
+    bottom: 0px;
+    left: 50%;
 
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-}
-.nav-option{
-    padding-right: 100px;
-    padding-left: 50px;
-    ;
+    transform: translateX(-50%);
+
+    width: 500px;
+    max-width: 90%;
+
+    background: white;
+    border-radius: 12px;
+    padding: 0px;
+
 }
 body {
     margin: 0;
 }
-.popup{
-    display: flex;
-    justify-content: center;
-    align-items: center;
 
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    background-color: rgba(0, 0, 0, 0.5);
-
-    
-}
-#popup-title{
-    width: fit-content;
-    height:fit-content;
-    background-color: white;   
-}
-.postjob{
-    border-color: red;
-}
-.jobform{
-    border-color: red;
-    background-color: rebeccapurple;
-}
-.popupcontent{
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    width: 400px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
 #jobForm {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
 }
-.popup-content {
-    position: relative;
+.page-container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
 }
 
+.form-card {
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 16px;
+}
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+textarea {
+    min-height: 220px;
+}
+#submit-job-btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+
+    background: #2563eb;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#postajob{
+    text-align: center;
+}
 #closeBtn {
     position: absolute;
-    top: 10px;
-    left: 160px;
-}
-.popup {
-    display: none;
+    top: 20px;
+    right: 50px;
+
+    width: 100px;
+    height: 100px;
+
+    font-size: 20px;
+    color: white;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #2563eb;
+    cursor: pointer;
 }
