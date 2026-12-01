@@ -1,8 +1,10 @@
 // ===== Get the elements we need =====
 const modal = document.getElementById("app-modal");
+const modalTitle = document.getElementById("modal-title");
 const openBtn = document.getElementById("open-form-btn");
 const closeBtn = document.getElementById("close-form-btn");
 const cancelBtn = document.getElementById("app-cancel-btn");
+const saveBtn = document.getElementById("app-save-btn");
 const form = document.getElementById("tracker-form");
 const board = document.getElementById("tracker-board");
 const searchInput = document.getElementById("tracker-search");
@@ -10,6 +12,9 @@ const filterSelect = document.getElementById("tracker-filter-status");
 
 // the columns, in order from left to right
 const statuses = ["saved", "applied", "interview", "offer", "rejected"];
+
+// null = adding a new application, a number = editing that application
+let editingId = null;
 
 
 // ===== Load saved applications (or use samples the first time) =====
@@ -138,12 +143,33 @@ function updateCounts() {
 
 // ===== Open and close the pop-up =====
 function openModal() {
+    editingId = null;
+    modalTitle.textContent = "Add an Application";
+    saveBtn.textContent = "Save Application";
+    modal.classList.add("show");
+}
+
+function openEditModal(app) {
+    editingId = app.id;
+    modalTitle.textContent = "Edit Application";
+    saveBtn.textContent = "Save Changes";
+
+    // fill the form with this application's info
+    document.getElementById("app-company").value = app.company;
+    document.getElementById("app-role").value = app.role;
+    document.getElementById("app-location").value = app.location;
+    document.getElementById("app-date").value = app.date;
+    document.getElementById("app-status").value = app.status;
+    document.getElementById("app-link").value = app.link;
+    document.getElementById("app-notes").value = app.notes;
+
     modal.classList.add("show");
 }
 
 function closeModal() {
     modal.classList.remove("show");
     form.reset(); // clear anything typed in the form
+    editingId = null;
 }
 
 openBtn.addEventListener("click", openModal);
@@ -158,22 +184,44 @@ modal.addEventListener("click", function (event) {
 });
 
 
-// ===== Save a new application =====
+// ===== Save (add a new one or update an existing one) =====
 form.addEventListener("submit", function (event) {
     event.preventDefault(); // stop the page from reloading
 
-    const newApp = {
-        id: Date.now(), // a unique number for each application
-        company: document.getElementById("app-company").value.trim(),
-        role: document.getElementById("app-role").value.trim(),
-        location: document.getElementById("app-location").value.trim(),
-        date: document.getElementById("app-date").value,
-        status: document.getElementById("app-status").value,
-        link: document.getElementById("app-link").value.trim(),
-        notes: document.getElementById("app-notes").value.trim()
-    };
+    const company = document.getElementById("app-company").value.trim();
+    const role = document.getElementById("app-role").value.trim();
+    const location = document.getElementById("app-location").value.trim();
+    const date = document.getElementById("app-date").value;
+    const status = document.getElementById("app-status").value;
+    const link = document.getElementById("app-link").value.trim();
+    const notes = document.getElementById("app-notes").value.trim();
 
-    applications.push(newApp);
+    if (editingId === null) {
+        // adding a new application
+        applications.push({
+            id: Date.now(), // a unique number for each application
+            company: company,
+            role: role,
+            location: location,
+            date: date,
+            status: status,
+            link: link,
+            notes: notes
+        });
+    } else {
+        // updating the one being edited
+        const app = applications.find(function (a) {
+            return a.id === editingId;
+        });
+        app.company = company;
+        app.role = role;
+        app.location = location;
+        app.date = date;
+        app.status = status;
+        app.link = link;
+        app.notes = notes;
+    }
+
     saveToStorage();
     renderBoard();
     closeModal();
@@ -192,7 +240,7 @@ function moveCard(app, direction) {
 }
 
 
-// ===== Buttons on the cards (delete, move) =====
+// ===== Buttons on the cards (edit, delete, move) =====
 board.addEventListener("click", function (event) {
     const card = event.target.closest(".app-card");
     if (card === null) {
@@ -203,6 +251,11 @@ board.addEventListener("click", function (event) {
     const app = applications.find(function (a) {
         return a.id === id;
     });
+
+    if (event.target.classList.contains("app-card-edit")) {
+        openEditModal(app);
+        return; // nothing to save yet, that happens when the form is submitted
+    }
 
     if (event.target.classList.contains("app-card-delete")) {
         if (confirm("Delete the application for " + app.company + "?")) {
