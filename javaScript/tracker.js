@@ -1,4 +1,4 @@
-// ===== Get the elements we need =====
+// ===== get the elements we need =====
 const modal = document.getElementById("app-modal");
 const modalTitle = document.getElementById("modal-title");
 const openBtn = document.getElementById("open-form-btn");
@@ -16,41 +16,68 @@ const statuses = ["saved", "applied", "interview", "offer", "rejected"];
 // null = adding a new application, a number = editing that application
 let editingId = null;
 
+// the PHP file that loads and saves applications
+const serverFile = "../php/tracker.php";
 
-// ===== Load saved applications (or use samples the first time) =====
-let applications = JSON.parse(localStorage.getItem("trackerApplications"));
+// shown the first time, before anything is saved
+const sampleApplications = [
+    {
+        id: 1,
+        company: "Sample Company",
+        role: "Junior Web Developer",
+        location: "Toronto, ON",
+        date: "2026-11-05",
+        status: "applied",
+        link: "",
+        notes: "Follow up next week."
+    },
+    {
+        id: 2,
+        company: "Another Company",
+        role: "IT Support Intern",
+        location: "Remote",
+        date: "2026-10-28",
+        status: "interview",
+        link: "",
+        notes: "Interview on Nov 12."
+    }
+];
 
-if (applications === null) {
-    applications = [
-        {
-            id: 1,
-            company: "Sample Company",
-            role: "Junior Web Developer",
-            location: "Toronto, ON",
-            date: "2026-11-05",
-            status: "applied",
-            link: "",
-            notes: "Follow up next week."
-        },
-        {
-            id: 2,
-            company: "Another Company",
-            role: "IT Support Intern",
-            location: "Remote",
-            date: "2026-10-28",
-            status: "interview",
-            link: "",
-            notes: "Interview on Nov 12."
-        }
-    ];
+let applications = [];
+
+
+// ===== load and save using PHP =====
+function loadApplications() {
+    fetch(serverFile)
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (data) {
+            if (data === null) {
+                applications = sampleApplications;
+            } else {
+                applications = data;
+            }
+            renderBoard();
+        })
+        .catch(function (error) {
+            console.log("Could not load applications:", error);
+        });
 }
 
-function saveToStorage() {
-    localStorage.setItem("trackerApplications", JSON.stringify(applications));
+function saveApplications() {
+    fetch(serverFile, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(applications)
+    })
+        .catch(function (error) {
+            console.log("Could not save applications:", error);
+        });
 }
 
 
-// ===== Helper functions =====
+// ===== helper functions =====
 function formatDate(dateText) {
     if (dateText === "") {
         return "";
@@ -66,7 +93,7 @@ function countStatus(status) {
 }
 
 
-// ===== Draw all the cards on the board =====
+// ===== draw all the cards on the board =====
 function renderBoard() {
     // empty every column first
     const lists = document.querySelectorAll(".kanban-list");
@@ -126,7 +153,7 @@ function renderBoard() {
 }
 
 
-// ===== Update the numbers =====
+// ===== update the numbers =====
 function updateCounts() {
     // the number next to each column heading
     statuses.forEach(function (status) {
@@ -141,7 +168,7 @@ function updateCounts() {
 }
 
 
-// ===== Open and close the pop-up =====
+// ===== open and close the pop-up =====
 function openModal() {
     editingId = null;
     modalTitle.textContent = "Add an Application";
@@ -184,7 +211,7 @@ modal.addEventListener("click", function (event) {
 });
 
 
-// ===== Save (add a new one or update an existing one) =====
+// ===== save (add a new one or update an existing one) =====
 form.addEventListener("submit", function (event) {
     event.preventDefault(); // stop the page from reloading
 
@@ -222,13 +249,13 @@ form.addEventListener("submit", function (event) {
         app.notes = notes;
     }
 
-    saveToStorage();
+    saveApplications();
     renderBoard();
     closeModal();
 });
 
 
-// ===== Move a card left or right =====
+// ===== move a card left or right =====
 function moveCard(app, direction) {
     const currentIndex = statuses.indexOf(app.status);
     const newIndex = currentIndex + direction;
@@ -240,7 +267,7 @@ function moveCard(app, direction) {
 }
 
 
-// ===== Buttons on the cards (edit, delete, move) =====
+// ===== buttons on the cards (edit, delete, move) =====
 board.addEventListener("click", function (event) {
     const card = event.target.closest(".app-card");
     if (card === null) {
@@ -271,15 +298,15 @@ board.addEventListener("click", function (event) {
         return; // clicked somewhere else on the card
     }
 
-    saveToStorage();
+    saveApplications();
     renderBoard();
 });
 
 
-// ===== Search and filter =====
+// ===== search and filter =====
 searchInput.addEventListener("input", renderBoard);
 filterSelect.addEventListener("change", renderBoard);
 
 
-// draw the board when the page first loads
-renderBoard();
+// load the applications from the server when the page opens
+loadApplications();
