@@ -1,97 +1,63 @@
-<div id="job-container">
-
 <?php
 
-$file = "jobs.json";
+$search = $_GET['search'] ?? '';
+$jobType = $_GET['jobType'] ?? '';
+$location = $_GET['location'] ?? '';
 
-$jobs = [];
+$conn = new mysqli(
+    "localhost",
+    "root",
+    "",
+    "joblistings"
+);
 
-if (file_exists($file)) {
-    $jobs = json_decode(file_get_contents($file), true);
-}
+$result = $conn->query(
+    "SELECT * FROM joblistings
+     WHERE Status='Approved'"
+);
 
-$titleFilter = $_GET['title'] ?? '';
-$companyFilter = $_GET['company'] ?? '';
-$locationFilter = $_GET['location'] ?? '';
-$salaryFilter = $_GET['salary'] ?? '';
+echo "<div id='job-container'>";
 
-$foundJobs = false;
+while($job = $result->fetch_assoc()) {
 
-foreach ($jobs as $job) {
+    echo "
+    <div
+        class='job-card'
+        data-title='" . strtolower($job['JobTitle']) . "'
+        data-company='" . strtolower($job['Company']) . "'
+        data-location='" . strtolower($job['Location']) . "'
+        data-jobtype='" . strtolower($job['JobType']) . "'
+        data-salary='" . $job['Salary'] . "'>
 
-    if (
-        $titleFilter != '' &&
-        stripos($job["title"], $titleFilter) === false
-    ) {
-        continue;
-    }
-
-    if (
-        $companyFilter != '' &&
-        stripos($job["company"], $companyFilter) === false
-    ) {
-        continue;
-    }
-
-    if (
-        $locationFilter != '' &&
-        stripos($job["location"], $locationFilter) === false
-    ) {
-        continue;
-    }
-
-    $foundJobs = true;
-
-    echo '
-    <div class="job-card">
-        <h2>' . $job["title"] . '</h2>
+        <h2>{$job['JobTitle']}</h2>
 
         <p>
             <strong>Company:</strong>
-            ' . $job["company"] . '
+            {$job['Company']}
         </p>
 
         <p>
             <strong>Location:</strong>
-            ' . $job["location"] . '
-        </p>
-
-        <button class="apply-btn">Apply</button>
-    </div>';
-}
-
-if (!$foundJobs) {
-    echo '
-    <div class="no-results">
-        <h2>No jobs found</h2>
-        <p>Try changing or clearing your filters.</p>
-    </div>';
-}
-
-    echo '
-    <div class="job-card">
-        <h2>' . $job["title"] . '</h2>
-
-        <p>
-            <strong>Company:</strong>
-            ' . $job["company"] . '
-        </p>
-
-        <p>
-            <strong>Location:</strong>
-            ' . $job["location"] . '
+            {$job['Location']}
         </p>
 
         <p>
             <strong>Salary:</strong>
-            ' . $job["salary"] . '
+            {$job['Salary']}
         </p>
 
-        <button class="apply-btn" onclick="addtotracker()">
+        <p>
+            <strong>JobType:</strong>
+            {$job['JobType']}
+        </p>
+
+        <button
+            class='apply-btn'
+            onclick='trackJob({$job['ID']})'>
             Apply
         </button>
-    </div>';
 
+    </div>
+    ";
+}
 ?>
-
-</div>

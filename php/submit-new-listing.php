@@ -1,30 +1,54 @@
 <?php
 
+$conn = new mysqli(
+    "localhost",
+    "root",
+    "",
+    "joblistings"
+);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
 $title = $_POST['title'];
 $company = $_POST['company'];
 $location = $_POST['location'];
-$salary = $_POST['salary']
+$salary = $_POST['salary'];
+$link = $_POST['reflink'];
+$description = $_POST['description'];
+$JobType = $_POST['JobType'];
 
-$job = [
-    "title" => $title,
-    "company" => $company,
-    "location" => $location,
-    "salary" => $salary
-];
+$sql = "INSERT INTO joblistings
+(JobTitle, Company, Location, Salary, Reference_link,
+Description, JobType, Status)
+VALUES (?, ?, ?, ?, ?, ?, ?, 'Pending')";
 
-$file = "jobs.json";
+$stmt = $conn->prepare($sql);
 
-$jobs = [];
+$stmt->bind_param(
+    "sssssss",
+    $title,
+    $company,
+    $location,
+    $salary,
+    $link,
+    $description,
+    $JobType
+);
 
-if (file_exists($file)) {
-    $jobs = json_decode(file_get_contents($file), true);
+$stmt->execute();
+
+if ($stmt->affected_rows > 0) {
+    echo "Job added successfully!";
+} else {
+    echo "Failed to add job.";
 }
 
-$jobs[] = $job;
+$stmt->close();
+$conn->close();
 
-file_put_contents($file, json_encode($jobs, JSON_PRETTY_PRINT));
-
-header("Location: index.php");
+header("Location: jobboard.php");
 exit();
 
 ?>

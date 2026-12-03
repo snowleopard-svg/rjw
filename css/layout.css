@@ -80,6 +80,13 @@ body {
   margin-bottom: 2.5rem;
 }
 
+.welcome {
+    max-width: 1120px;
+    margin: 0 auto 24px auto;
+    padding: 0 24px;
+    text-align: center;
+}
+
 .welcome h1 {
   font-size: 2rem;
   font-weight: 700;
@@ -96,10 +103,25 @@ body {
 
 /*---------------- Feature Cards Grid ----------------*/
 .cards-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75rem;
-  align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cards-grid > * {
+    width: auto;
+    max-width: none;
+}
+
+@media (max-width: 900px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
 }
 
 .feature-card {
@@ -135,11 +157,19 @@ body {
   margin-bottom: 0.25rem;
 }
 
-.job-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.job-board-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
 }
+
+.resume-icon{
+  width: 92px;
+  height: 92px;
+}
+
 
 .primary-btn {
   background-color: #1e293b;
@@ -156,66 +186,6 @@ body {
   background-color: #0f172a;
 }
 
-/*---------------- Paper-Ratio Resume Preview Box ----------------*/
-.resume-preview-box {
-  width: 100%;
-  max-width: 215px;
-  aspect-ratio: 8.5 / 11;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  padding: 0.85rem;
-  margin-bottom: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  overflow: hidden;
-  text-align: left;
-}
-
-.preview-header {
-  border-bottom: 1px solid #cbd5e1;
-  padding-bottom: 0.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.preview-name {
-  font-size: 0.75rem;
-  color: #0f172a;
-}
-
-.preview-contact {
-  font-size: 0.52rem;
-  color: #64748b;
-}
-
-.preview-section {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.preview-section-title {
-  font-size: 0.58rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #334155;
-  letter-spacing: 0.03em;
-}
-
-.preview-line {
-  height: 4px;
-  width: 100%;
-  background-color: #e2e8f0;
-  border-radius: 2px;
-}
-
-.preview-line--short {
-  width: 68%;
-}
 
 /*---------------- Card Action Buttons ----------------*/
 .card-actions {
@@ -373,4 +343,67 @@ body {
   .cards-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.auth-wrapper {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #d7dfe8;
+  border-radius: 12px;
+  padding: 28px 24px;
+}
+
+.auth-card h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+}
+
+.auth-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.auth-submit {
+  margin-top: 6px;
+  width: 100%;
+}
+
+.auth-switch {
+  margin: 16px 0 0;
+  font-size: 0.88rem;
+  text-align: center;
 }
