@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign Up - ResTrak</title>
-  <link rel="stylesheet" href="../css/variables.css" />
-  <link rel="stylesheet" href="../css/layout.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — ResTrak</title>
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/auth.css">
 </head>
+
 <body>
-  <header class="top-nav">
-    <div class="brand"><strong>ResTrak</strong></div>
-    <nav>
+  <header class="site-header">
+    <a href="../php/shell.php" class="brand">ResTrak</a>
+    <nav class="nav-links">
       <a href="../php/shell.php">Home</a>
       <a href="resume.html">Resume Builder</a>
       <a href="../php/jobboard.php">Job Board</a>
@@ -19,27 +21,34 @@
     </nav>
   </header>
 
-  <main class="auth-container">
-    <h1>Create an Account</h1>
-    <p>Sign up to save your resume and track job applications.</p>
+  <main class="auth-page">
+    <section class="auth-wrapper">
+      <h1>Create an Account</h1>
+      <p class="auth-subtitle">Sign up to save your resume and track job applications.</p>
 
-    <form action="../php/signup.php" method="POST">
-      <div>
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="janedoe" required />
-      </div>
-      <div>
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" placeholder="jane@example.com" required />
-      </div>
-      <div>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Create a password" required />
-      </div>
-      <button type="submit">Sign Up</button>
-    </form>
+      <form action="../php/signup.php" method="POST" class="auth-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required placeholder="janedoe">
+        </div>
 
-    <p>Already have an account? <a href="login.html">Log in</a></p>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="jane@example.com">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required placeholder="Create a password">
+        </div>
+
+        <button type="submit" class="primary-btn auth-submit">Sign Up</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </section>
   </main>
 </body>
 </html>

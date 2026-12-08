@@ -1,0 +1,22 @@
+[
+    {
+        "id": 1,
+        "company": "Sample Company",
+        "role": "Junior Web Developer",
+        "location": "Toronto, ON",
+        "date": "2026-11-05",
+        "status": "applied",
+        "link": "",
+        "notes": "Follow up next week."
+    },
+    {
+        "id": 2,
+        "company": "Another Company",
+        "role": "IT Support Intern",
+        "location": "Remote",
+        "date": "2026-10-28",
+        "status": "interview",
+        "link": "",
+        "notes": "Interview on Nov 12."
+    }
+]

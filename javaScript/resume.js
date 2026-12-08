@@ -1,6 +1,5 @@
 /* resume.js - Resume Builder tab
-   1. Live preview   2. "Add another" buttons   3. Form validation
-   (Chapter numbers in the comments show where we learned it.) */
+   1. Live preview   2. "Add another" buttons   3. Form validation */
 
 // wait until the page is loaded
 document.addEventListener("DOMContentLoaded", function () {
@@ -362,7 +361,7 @@ document.addEventListener("DOMContentLoaded", function () {
             problems.push({ field: field, message: message, where: where || "" });
         }
 
-        //  personal information: required + format 
+        // ---- personal information: required + format ----
         const name = document.getElementById("resumeName");
         if (name.value.trim().length < 2 || name.value.trim().length > 60) {
             problem(name, "Enter your full name (2 to 60 characters).");
@@ -393,13 +392,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        //  summary: length check 
+        // ---- summary: length check ----
         const summary = document.getElementById("resumeSummary");
         if (summary.value.trim().length < 30 || summary.value.trim().length > 600) {
             problem(summary, "Write 30 to 600 characters (two or three sentences).");
         }
 
-        //  education: first school required, extra ones only if started 
+        // ---- education: first school required, extra ones only if started ----
         const schools = document.querySelectorAll("#resumeEducationEntries .resume-entry");
         for (let i = 0; i < schools.length; i++) {
             const entry = schools[i];
@@ -427,7 +426,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        //  experience: optional, but a started job needs company, role and start 
+        // ---- experience: optional, but a started job needs company, role and start ----
         const jobs = document.querySelectorAll("#resumeExperienceEntries .resume-entry");
         for (let i = 0; i < jobs.length; i++) {
             const entry = jobs[i];
@@ -453,7 +452,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        //  projects 
+        // ---- projects ----
         const projects = document.querySelectorAll("#resumeProjectEntries .resume-entry");
         for (let i = 0; i < projects.length; i++) {
             const entry = projects[i];
@@ -474,20 +473,20 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        //  skills 
+        // ---- skills ----
         const skills = document.getElementById("resumeSkills");
         if (skills.value.length > 300) {
             problem(skills, "Keep your skills under 300 characters.");
         }
 
-        //  every one-line field: at most 200 characters (the size of the database column) 
+        // ---- every one-line field: at most 200 characters (the size of the database column) ----
         for (let field of form.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], input[type="url"]')) {
             if (field.value.length > 200 && !field.classList.contains("resume-invalid")) {
                 problem(field, "Keep this under 200 characters.");
             }
         }
 
-        //  result 
+        // ---- result ----
         if (problems.length > 0) {
             e.preventDefault();          // stop the form from being sent
             showProblems(problems);

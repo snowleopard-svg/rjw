@@ -2,14 +2,7 @@
    Theme matches the ResTrak home page (slate colors, rounded cards, navy buttons).
    Every rule starts with #resumeTab so it can't affect the other tabs. */
 
-/*  Standalone testing only: delete this block when merged (the shell sets it)  */
-body {
-  margin: 0;
-  background: #eef2f6;
-  font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
-}
-
-/*  Theme colors (CSS variables)  */
+/* ---------- Theme colors (CSS variables) ---------- */
 #resumeTab {
   --rs-ink: #0f172a;
   --rs-text: #475569;
@@ -27,7 +20,7 @@ body {
 
   max-width: 1400px;
   margin: 0 auto;
-  padding-bottom: 60px;
+  padding: 2.75rem 3rem 60px;
   color: var(--rs-text);
   line-height: 1.5;
 }
@@ -37,7 +30,7 @@ body {
   box-sizing: border-box;
 }
 
-/*  Headings and text  */
+/* ---------- Headings and text ---------- */
 #resumeTab h2 {
   margin: 0 0 8px;
   text-align: center;
@@ -84,7 +77,7 @@ body {
   color: var(--rs-muted);
 }
 
-/*  Page layout: two columns (inline-block, see study guide)  */
+/* ---------- Page layout: two columns (inline-block, see study guide) ---------- */
 #resumeTab .resume-form-area,
 #resumeTab .resume-preview-area {
   display: inline-block;
@@ -104,7 +97,7 @@ body {
   width: 39%;
 }
 
-/*  Form cards  */
+/* ---------- Form cards ---------- */
 #resumeTab fieldset {
   min-width: 0;
   margin: 0 0 18px;
@@ -132,7 +125,7 @@ body {
   color: var(--rs-ink);
 }
 
-/*  Inputs  */
+/* ---------- Inputs ---------- */
 #resumeTab input[type="text"],
 #resumeTab input[type="email"],
 #resumeTab input[type="tel"],
@@ -204,7 +197,7 @@ body {
   color: var(--rs-muted);
 }
 
-/*  Error messages (added by resume.js)  */
+/* ---------- Error messages (added by resume.js) ---------- */
 #resumeTab .resume-error-box {
   display: none;
   margin-bottom: 18px;
@@ -237,7 +230,7 @@ body {
   background: var(--rs-bad-bg);
 }
 
-/*  Education / job / project entries  */
+/* ---------- Education / job / project entries ---------- */
 #resumeTab .resume-entry {
   margin-bottom: 16px;
   padding: 16px 18px 2px;
@@ -252,7 +245,7 @@ body {
   color: var(--rs-ink);
 }
 
-/*  Buttons  */
+/* ---------- Buttons ---------- */
 #resumeTab button,
 #resumeTab input[type="submit"] {
   padding: 10px 18px;
@@ -311,7 +304,7 @@ body {
   margin-right: 10px;
 }
 
-/*  Live preview (the paper)  */
+/* ---------- Live preview (the paper) ---------- */
 #resumeTab .resume-preview {
   min-height: 480px;
   padding: 32px 36px;
@@ -389,7 +382,7 @@ body {
   font-style: italic;
 }
 
-/*  Templates (JavaScript swaps the class on the preview)  */
+/* ---------- Templates (JavaScript swaps the class on the preview) ---------- */
 
 /* Modern: colored banner */
 #resumeTab .template-modern header {
@@ -443,22 +436,116 @@ body {
   border-bottom: 0;
 }
 
-/*  Saved resumes page (view_resumes.php): table styling  */
+/* ---------- Saved resumes pages (view_resumes.php, save_resume.php) ---------- */
 #resumeTab .resume-page {
-  max-width: 900px;
+  max-width: 940px;
   margin: 0 auto;
+}
+
+#resumeTab h2 + .resume-page {
+  margin-top: 24px;
+}
+
+/* the same rounded panel as the form and preview columns */
+#resumeTab .resume-panel {
+  padding: 28px;
+  background: var(--rs-panel);
+  border: 1px solid var(--rs-panel-line);
+  border-radius: 14px;
+}
+
+#resumeTab .resume-actions {
+  margin: 0 0 18px;
+}
+
+#resumeTab .resume-actions-after {
+  margin: 18px 0 0;
+}
+
+/* links that look like buttons */
+#resumeTab .resume-btn {
+  display: inline-block;
+  margin: 0 8px 8px 0;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--rs-ink);
+  background: #fff;
+  border: 1px solid var(--rs-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#resumeTab .resume-btn:hover {
+  color: var(--rs-ink);
+  background: #f1f5f9;
+  border-color: var(--rs-panel-line);
+}
+
+#resumeTab .resume-btn-primary {
+  color: #fff;
+  background: var(--rs-navy);
+  border-color: var(--rs-navy);
+}
+
+#resumeTab .resume-btn-primary:hover {
+  color: #fff;
+  background: var(--rs-ink);
+}
+
+#resumeTab .resume-btn-danger {
+  color: var(--rs-bad);
+}
+
+#resumeTab .resume-btn-danger:hover {
+  color: var(--rs-bad);
+  background: var(--rs-bad-bg);
+  border-color: var(--rs-bad);
+}
+
+#resumeTab .resume-btn-small {
+  margin: 0 4px 0 0;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+#resumeTab .resume-table-card {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--rs-line);
+  border-radius: 12px;
+}
+
+#resumeTab .resume-empty-card {
+  margin: 0;
+  padding: 28px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--rs-soft);
+  border-radius: 12px;
+}
+
+#resumeTab .resume-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border: 1px solid var(--rs-panel-line);
+  border-radius: 3px;
 }
 
 #resumeTab table {
   width: 100%;
-  margin-bottom: 20px;
+  margin: 0;
   border-collapse: collapse;
   background: #fff;
-  border: 1px solid var(--rs-line);
 }
 
 #resumeTab caption {
-  padding-bottom: 8px;
+  padding: 14px 14px 6px;
   text-align: left;
   font-weight: 600;
   color: var(--rs-ink);
@@ -469,6 +556,10 @@ body {
   padding: 10px 14px;
   text-align: left;
   border-bottom: 1px solid var(--rs-soft);
+}
+
+#resumeTab tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 #resumeTab thead th {
@@ -484,13 +575,8 @@ body {
   background: var(--rs-panel);
 }
 
-#resumeTab td form {
-  display: inline;
-}
-
 #resumeTab .resume-notice {
-  margin: 0 auto 20px;
-  max-width: 900px;
+  margin: 0 0 18px;
   padding: 12px 18px;
   background: var(--rs-good-bg);
   border: 1px solid var(--rs-good);
@@ -505,10 +591,24 @@ body {
   color: var(--rs-bad);
 }
 
-/*  Small screens: stack the two columns  */
+#resumeTab .resume-notice p {
+  margin: 0 0 6px;
+}
+
+#resumeTab .resume-notice ul {
+  margin: 0;
+  padding-left: 20px;
+  font-weight: 400;
+}
+
+/* ---------- Small screens: stack the two columns ---------- */
 @media (max-width: 900px) {
-  body {
-    padding: 24px 16px;
+  #resumeTab {
+    padding: 2rem 1rem 40px;
+  }
+
+  #resumeTab .resume-panel {
+    padding: 18px;
   }
 
   #resumeTab .resume-form-area,

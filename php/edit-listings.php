@@ -6,7 +6,7 @@
 </head>
 
 <body>
-<script src="jobboard.js"></script>
+<script src="../javaScript/jobboard.js"></script>
 
 <?php
 

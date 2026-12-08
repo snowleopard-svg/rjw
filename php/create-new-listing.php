@@ -9,7 +9,7 @@
     
 </head>
 <body>
-<script src="jobboard.js"></script>
+<script src="../javaScript/jobboard.js"></script>
 
     <div class="page-container">
         <div class="form-card">

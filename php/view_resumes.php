@@ -3,48 +3,56 @@
 
 require_once "functions.inc.php";
 
-$list = loadResumes();
-
-//  delete button (sent with POST, before any HTML is printed) 
+// ---------- delete button (sent with POST, before any HTML is printed) ----------
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST["deleteId"])) {
         $deleteId = (int)$_POST["deleteId"];
-        // keep every resume except the one being deleted
-        $kept = array();
-        foreach ($list as $resume) {
-            if ($resume["id"] != $deleteId) {
-                $kept[] = $resume;
-            }
-        }
-        saveResumes($kept);
+        deleteResume($deleteId);
     }
     header("Location: view_resumes.php?deleted=1");
     exit;
 }
 
-// a small delete form (used in the list and on the single page)
+// the delete form (only shown on the "are you sure?" page)
 function deleteForm($id) {
-    echo '<form method="post" action="view_resumes.php" onsubmit="return confirm(\'Delete this resume?\');">' . "\n";
+    echo '<form method="post" action="view_resumes.php" class="resume-actions">' . "\n";
     echo '    <input type="hidden" name="deleteId" value="' . clean($id) . '">' . "\n";
-    echo '    <button type="submit">Delete</button>' . "\n";
+    echo '    <button type="submit" class="resume-btn resume-btn-danger">Yes, delete it</button>' . "\n";
+    echo '    <a class="resume-btn" href="view_resumes.php?id=' . clean($id) . '">Cancel</a>' . "\n";
     echo "</form>\n";
 }
 
 
-/*  ONE RESUME  */
+/* ================= "ARE YOU SURE?" PAGE ================= */
+if (isset($_GET["confirm"])) {
+    $resume = findResume((int)$_GET["confirm"]);
+    if ($resume === false) {
+        showFatal("That resume was not found.");
+    }
+    pageTop("Delete resume?", "Delete this resume?");
+    echo '<p class="resume-notice resume-notice-bad">Delete the resume of ' . clean($resume["fullName"]) . '? This cannot be undone.</p>' . "\n";
+    deleteForm($resume["id"]);
+    pageBottom();
+    exit;
+}
+
+
+/* ================= ONE RESUME ================= */
 if (isset($_GET["id"])) {
-    $resume = findResume($list, (int)$_GET["id"]);
+    $resume = findResume((int)$_GET["id"]);
     if ($resume === false) {
         showFatal("That resume was not found.");
     }
 
-    pageTop($resume["fullName"] . " - Resume");
+    pageTop($resume["fullName"] . " - Resume", "Your saved resume", "Saved on " . $resume["createdAt"]);
 
     if (isset($_GET["saved"])) {
         echo '<p class="resume-notice">Your resume was saved.</p>' . "\n";
     }
-    echo '<p class="resume-links"><a href="view_resumes.php">All saved resumes</a> | ';
-    echo '<a href="../html/resume.html">Build another resume</a></p>' . "\n";
+    echo '<p class="resume-actions">';
+    echo '<a class="resume-btn" href="view_resumes.php">All saved resumes</a> ';
+    echo '<a class="resume-btn resume-btn-primary" href="../html/resume.html">Build another resume</a>';
+    echo "</p>\n";
 
     // same preview classes as the live preview, so it looks the same
     $style = "--accent: " . $resume["accentColor"] . "; font-family: " . fontStack($resume["fontFamily"]) .
@@ -112,44 +120,44 @@ if (isset($_GET["id"])) {
     }
     echo "</article>\n";
 
-    echo "<p></p>\n";
-    deleteForm($resume["id"]);
+    echo '<p class="resume-actions resume-actions-after"><a class="resume-btn resume-btn-danger" href="view_resumes.php?confirm=' . clean($resume["id"]) . '">Delete this resume</a></p>' . "\n";
     pageBottom();
     exit;
 }
 
 
-/*  LIST OF ALL RESUMES  */
-pageTop("Saved resumes");
+/* ================= LIST OF ALL RESUMES ================= */
+$list = loadResumes();
+pageTop("Saved resumes", "Saved resumes", "Open a resume to see it again, or delete the ones you no longer need.");
 
 if (isset($_GET["deleted"])) {
     echo '<p class="resume-notice">The resume was deleted.</p>' . "\n";
 }
-echo "<h2>Saved resumes</h2>\n";
-echo '<p class="resume-links"><a href="resume.html">Build a new resume</a></p>' . "\n";
+echo '<p class="resume-actions"><a class="resume-btn resume-btn-primary" href="../html/resume.html">Build a new resume</a></p>' . "\n";
 
 if (count($list) == 0) {
-    echo '<p class="tab-summary">Nothing saved yet.</p>' . "\n";
+    echo '<p class="resume-empty-card">Nothing saved yet. Build your first resume and press Save.</p>' . "\n";
 } else {
+    echo '<div class="resume-table-card">' . "\n";
     echo "<table>\n";
     echo "<caption>Your saved resumes</caption>\n";
     echo "<thead>\n<tr>";
     echo '<th scope="col">Name</th><th scope="col">Email</th><th scope="col">Template</th>';
     echo '<th scope="col">Saved on</th><th scope="col">Actions</th>';
     echo "</tr>\n</thead>\n<tbody>\n";
-    // newest first
-    foreach (array_reverse($list) as $row) {
+    // loadResumes() already gives the newest first
+    foreach ($list as $row) {
         echo "<tr>";
         echo "<td>" . clean($row["fullName"]) . "</td>";
         echo "<td>" . clean($row["email"]) . "</td>";
-        echo "<td>" . clean($row["template"]) . "</td>";
+        echo '<td><span class="resume-swatch" style="background: ' . clean($row["accentColor"]) . ';"></span> ' . clean($row["template"]) . "</td>";
         echo "<td>" . clean($row["createdAt"]) . "</td>";
-        echo '<td><a href="view_resumes.php?id=' . clean($row["id"]) . '">View</a> ';
-        deleteForm($row["id"]);
-        echo "</td>";
+        echo '<td><a class="resume-btn resume-btn-small" href="view_resumes.php?id=' . clean($row["id"]) . '">View</a> ';
+        echo '<a class="resume-btn resume-btn-small resume-btn-danger" href="view_resumes.php?confirm=' . clean($row["id"]) . '">Delete</a></td>';
         echo "</tr>\n";
     }
     echo "</tbody>\n</table>\n";
+    echo "</div>\n";
 }
 
 pageBottom();

@@ -1,11 +1,11 @@
 <?php
-// save_resume.php - receives the form (POST), checks it again, saves it in resumes.json
+// save_resume.php - receives the form (POST), checks it again, saves it in the MySQL database
 
 require_once "functions.inc.php";
 
 // only accept data sent with POST
 if ($_SERVER["REQUEST_METHOD"] != "POST") {
-    header("Location: resume.html");
+    header("Location: ../html/resume.html");
     exit;
 }
 
@@ -21,7 +21,7 @@ $patterns = array(
     "color" => '/^#[0-9a-fA-F]{6}$/'
 );
 
-/*  1. read everything  */
+/* ---------- 1. read everything ---------- */
 $template = postText("template");
 $accent = postText("accentColor");
 $font = postText("fontFamily");
@@ -56,7 +56,7 @@ $projectLinks = postList("projectLink");
 $projectDescriptions = postList("projectDescription");
 
 
-/*  2. check everything (same rules as resume.js)  */
+/* ---------- 2. check everything (same rules as resume.js) ---------- */
 $errors = array();
 
 if ($template != "classic" && $template != "modern" && $template != "compact" && $template != "plain") {
@@ -202,9 +202,9 @@ for ($i = 0; $i < count($projectNames); $i++) {
 }
 
 
-/*  3. problems: show them and stop  */
+/* ---------- 3. problems: show them and stop ---------- */
 if (count($errors) > 0) {
-    pageTop("Please fix your resume");
+    pageTop("Please fix your resume", "Please fix your resume");
     echo '<div class="resume-notice resume-notice-bad">' . "\n";
     echo "<p>Your resume was not saved. Please fix these problems:</p>\n<ul>\n";
     foreach ($errors as $error) {
@@ -212,27 +212,14 @@ if (count($errors) > 0) {
     }
     echo "</ul>\n";
     echo "</div>\n";
-    echo '<p class="resume-links"><a href="javascript:history.back()">Go back and fix them</a></p>' . "\n";
+    echo '<p class="resume-actions"><a class="resume-btn resume-btn-primary" href="javascript:history.back()">Go back and fix them</a></p>' . "\n";
     pageBottom();
     exit;
 }
 
 
-/*  4. no problems: save to the JSON file  */
-$list = loadResumes();
-
-// the new id = the biggest id so far + 1
-$resumeId = 1;
-foreach ($list as $one) {
-    if ($one["id"] >= $resumeId) {
-        $resumeId = $one["id"] + 1;
-    }
-}
-
-// one resume = one array. The schools, jobs and projects live inside it.
-$list[] = array(
-    "id" => $resumeId,
-    "createdAt" => date("Y-m-d H:i"),
+/* ---------- 4. no problems: save to the database ---------- */
+$resumeId = addResume(array(
     "fullName" => $fullName,
     "email" => $email,
     "phone" => $phone,
@@ -249,8 +236,7 @@ $list[] = array(
     "education" => $educationRows,
     "experience" => $experienceRows,
     "projects" => $projectRows
-);
-saveResumes($list);
+));
 
 // send the browser to the page that shows the saved resume
 header("Location: view_resumes.php?id=" . $resumeId . "&saved=1");

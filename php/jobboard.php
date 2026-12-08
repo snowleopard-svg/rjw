@@ -22,7 +22,7 @@
     </nav>
   </header>
 
-    <script src="jobboard.js"></script>
+    <script src="../javaScript/jobboard.js"></script>
     <h1 id="page-title">Available Jobs</h1>
 
    <section id="search-section">

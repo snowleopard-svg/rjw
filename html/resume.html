@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <!--
   resume.html - Resume Builder tab
-  To merge: copy <section id="resumeTab"> ... </section> into shell.html,
-  link resume.css in the <head> and resume.js before </body>.
   All ids start with "resume" so they won't clash with our other files.
 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Resume Builder - Job Board project</title>
-    <link rel="stylesheet" href="../css/resume.css">
     <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/resume.css">
 </head>
 
 <body>
+
     <header class="site-header">
     <div class="brand">ResTrak • Resume Builder</div>
     <!------------------------ Navigation Bar to access features ------------->
@@ -22,16 +21,17 @@
       <a href="../html/resume.html" class="nav-link nav-link--active">Resume Builder</a>
       <a href="../php/jobboard.php" class="nav-link">Job Board</a>
       <a href="../html/tracker.html" class="nav-link">Application Tracker</a>
-
     </nav>
   </header>
-
-    <!--  RESUME TAB  -->
+  
+    <!-- ===================== RESUME TAB ===================== -->
     <section id="resumeTab" class="tab-content">
+
+        <h2>Resume Builder</h2>
 
         <p class="tab-summary">
             Fill in your details, choose a template, and watch your resume build itself on the right
-            as you type.
+            as you type. When it looks good, save it to the database and open it again any time.
         </p>
 
         <!-- Shown only when JavaScript is off -->
@@ -39,16 +39,22 @@
             <p class="resume-notice resume-notice-bad">The live preview needs JavaScript. Please turn it on.</p>
         </noscript>
 
+        <!-- resume.js hides this when it starts. If you can still see it, resume.js did not run -->
+        <p id="resumeJsWarning" class="resume-notice resume-notice-bad">
+            The live preview and buttons are not running. Check that resume.js is in the same folder as
+            resume.html (with exactly that name), then press F12 and open the Console tab to see the error.
+        </p>
+
         <p class="resume-links"><a href="../php/view_resumes.php">View my saved resumes</a></p>
 
         <div class="resume-layout">
 
-            <!--  LEFT: THE FORM  -->
+            <!-- ================= LEFT: THE FORM ================= -->
             <section id="resumeFormArea" class="resume-form-area">
                 <h3>Your details</h3>
 
                 <!-- novalidate: our JavaScript checks the form (see resume.js). Data goes to PHP with POST -->
-                <form id="resumeForm" method="post" action="../php/save_resumes.php" novalidate>
+                <form id="resumeForm" method="post" action="../php/save_resume.php" novalidate>
 
                     <p>Fields marked with <span class="resume-required">*</span> are required.</p>
 
@@ -58,7 +64,7 @@
                         <ul id="resumeErrorList"></ul>
                     </div>
 
-                    <!--  1. TEMPLATE  -->
+                    <!-- ---------- 1. TEMPLATE ---------- -->
                     <fieldset id="resumeTemplateSet">
                         <legend>1. Choose a template</legend>
 
@@ -102,7 +108,7 @@
                         </p>
                     </fieldset>
 
-                    <!--  2. PERSONAL INFO  -->
+                    <!-- ---------- 2. PERSONAL INFO ---------- -->
                     <fieldset id="resumePersonalSet">
                         <legend>2. Personal information</legend>
 
@@ -136,7 +142,7 @@
                         </p>
                     </fieldset>
 
-                    <!--  3. SUMMARY  -->
+                    <!-- ---------- 3. SUMMARY ---------- -->
                     <fieldset id="resumeSummarySet">
                         <legend>3. Professional summary</legend>
                         <p>
@@ -147,7 +153,7 @@
                         <p class="resume-counter">Characters used: <output id="resumeSummaryCount" for="resumeSummary">0</output> / 600</p>
                     </fieldset>
 
-                    <!--  4. EDUCATION  -->
+                    <!-- ---------- 4. EDUCATION ---------- -->
                     <fieldset id="resumeEducationSet">
                         <legend>4. Education</legend>
 
@@ -184,7 +190,7 @@
                         <button type="button" class="resume-add" data-target="resumeEducationEntries">Add another school</button>
                     </fieldset>
 
-                    <!--  5. EXPERIENCE  -->
+                    <!-- ---------- 5. EXPERIENCE ---------- -->
                     <fieldset id="resumeExperienceSet">
                         <legend>5. Work experience</legend>
                         <p>Leave the end date empty if you still work there.</p>
@@ -218,7 +224,7 @@
                         <button type="button" class="resume-add" data-target="resumeExperienceEntries">Add another job</button>
                     </fieldset>
 
-                    <!--  6. PROJECTS  -->
+                    <!-- ---------- 6. PROJECTS ---------- -->
                     <fieldset id="resumeProjectsSet">
                         <legend>6. Projects</legend>
 
@@ -242,7 +248,7 @@
                         <button type="button" class="resume-add" data-target="resumeProjectEntries">Add another project</button>
                     </fieldset>
 
-                    <!--  7. SKILLS  -->
+                    <!-- ---------- 7. SKILLS ---------- -->
                     <fieldset id="resumeSkillsSet">
                         <legend>7. Skills</legend>
                         <p>
@@ -251,7 +257,7 @@
                         </p>
                     </fieldset>
 
-                    <!--  FORM BUTTONS  -->
+                    <!-- ---------- FORM BUTTONS ---------- -->
                     <p class="resume-form-buttons">
                         <input type="submit" id="resumeSubmitBtn" value="Save my resume">
                         <button type="button" id="resumeClearBtn">Clear form</button>
@@ -259,7 +265,7 @@
                 </form>
             </section>
 
-            <!--  RIGHT: LIVE PREVIEW  -->
+            <!-- ================= RIGHT: LIVE PREVIEW ================= -->
             <aside id="resumePreviewArea" class="resume-preview-area">
 
                 <h3>Live preview</h3>
@@ -307,9 +313,8 @@
 
         </div> <!-- end .resume-layout -->
     </section>
-    <!--  END RESUME TAB  -->
+    <!-- =================== END RESUME TAB =================== -->
 
-    <!-- Remove this line when merging if shell.html already loads resume.js -->
     <script src="../javaScript/resume.js"></script>
 </body>
 </html>

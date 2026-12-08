@@ -60,7 +60,7 @@ $recentApps = array_slice(array_reverse($applications), 0, 5);
         <span class="nav-link">Hi, <?= $username ?></span>
         <a href="logout.php" class="nav-link">Log Out</a>
       <?php else: ?>
-        <a href="../html/login.html" class="login-btn">Log In</a>
+        <a href="../html/login.html" class="nav-link">Log In</a>
       <?php endif; ?>
 
     </nav>

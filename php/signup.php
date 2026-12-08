@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "config.inc.php";
+require_once __DIR__ . "/db.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: ../html/signup.html");
