@@ -13,6 +13,7 @@ ResTrak is a full-stack web application built to help users create and manage re
 
 ## Project Structure
 
+```text
 rjw/
 ├── assets/
 ├── css/
@@ -21,7 +22,6 @@ rjw/
 │   ├── resume.css
 │   ├── tracker.css
 │   ├── variables.css
-│   ├── whateverstyle.ccs
 │   └── whateverstyle.css
 ├── html/
 │   ├── login.html
@@ -60,3 +60,4 @@ rjw/
 │   ├── tracker.sql
 │   └── users.sql
 └── README.md
+```
