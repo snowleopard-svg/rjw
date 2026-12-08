@@ -4,18 +4,19 @@ ResTrak is a full-stack web application built to help users create and manage re
 
 ## Features
 
-* **Central Hub (`shell.php`)**: Provides navigation across the platform and a centered three-card overview (**Resume**, **Job Board**, and **Tracker**) with direct **Go** actions.
-* **User Authentication & Accounts**: Supports signing up, logging in, and logging out via dedicated HTML views and PHP session/database handlers.
-* **Resume Builder & Viewing**: Allows users to build, save, and view resumes using client-side interactivity and backend persistence.
-* **Job Board & Listings Management**: Displays job listings, supports submitting new listings, and provides editing, approval, and administrative listing actions.
-* **Application Tracker**: Tracks application status and workflow progression on the frontend (`tracker.js` / `tracker.html`) alongside backend persistence (`tracker.php`).
+| Feature | Description | Key Files |
+| **Central Hub** | Provides navigation across the platform and a central dashboard entry point into the core tools. | `php/shell.php`, `css/layout.css`, `css/variables.css` |
+| **Authentication & Accounts** | Handles user sign-up, login, session state, logout, and auth page styling. | `html/login.html`, `html/signup.html`, `php/login.php`, `php/signup.php`, `php/logout.php`, `php/config.inc.php`, `php/db.php`, `php/functions.inc.php`, `css/auth.css`, `sql/users.sql` |
+| **Resume Builder & Viewer** | Lets users build, save, and view resumes with client-side interactivity and database-backed saving. | `html/resume.html`, `javaScript/resume.js`, `php/save_resumes.php`, `php/view_resumes.php`, `css/resume.css`, `sql/resume_builder.sql` |
+| **Job Board & Admin Moderation** | Displays job listings, supports submitting and updating listings, and provides approval and administrative actions. | `php/jobboard.php`, `php/jobs.php`, `php/jobs.json`, `javaScript/jobboard.js`, `php/create-new-listing.php`, `php/submit-new-listing.php`, `php/edit-listings.php`, `php/update-job.php`, `php/approve.php`, `php/admin.php`, `php/admin-actions.php`, `sql/joblistings.sql` |
+| **Application Tracker** | Tracks application statuses across workflow stages with separate saved data for each user, `401` guest preview handling, and automatic starter-card seeding for new empty accounts. | `html/tracker.html`, `javaScript/tracker.js`, `php/tracker.php`, `php/tracker.json`, `css/tracker.css`, `sql/tracker.sql` |
 
 ## Project Structure
 
-```text
 rjw/
 ├── assets/
 ├── css/
+│   ├── auth.css
 │   ├── layout.css
 │   ├── resume.css
 │   ├── tracker.css
@@ -33,6 +34,7 @@ rjw/
 │   └── tracker.js
 ├── php/
 │   ├── admin-actions.php
+│   ├── admin.php
 │   ├── approve.php
 │   ├── config.inc.php
 │   ├── create-new-listing.php
@@ -49,6 +51,12 @@ rjw/
 │   ├── signup.php
 │   ├── submit-new-listing.php
 │   ├── tracker.php
+│   ├── tracker.json
 │   ├── update-job.php
 │   └── view_resumes.php
+├── sql/
+│   ├── joblistings.sql
+│   ├── resume_builder.sql
+│   ├── tracker.sql
+│   └── users.sql
 └── README.md

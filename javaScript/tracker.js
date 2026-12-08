@@ -44,38 +44,64 @@ const sampleApplications = [
 ];
 
 let applications = [];
-
+let isGuestPreview = false;
 
 // ===== load and save using PHP =====
+// ===== load and save using PHP =====
 function loadApplications() {
-    fetch(serverFile)
+    fetch(serverFile, { credentials: "same-origin" })
         .then(function (response) {
+            if (response.status === 401) {
+                isGuestPreview = true;
+                applications = sampleApplications.map(function (item) {
+                    return Object.assign({}, item);
+                });
+                renderBoard();
+                return null;
+            }
+            if (!response.ok) {
+                throw new Error("Load failed with status " + response.status);
+            }
             return response.json();
         })
         .then(function (data) {
             if (data === null) {
-                applications = sampleApplications;
-            } else {
-                applications = data;
+                return;
             }
+            isGuestPreview = false;
+            applications = Array.isArray(data) ? data : [];
             renderBoard();
         })
         .catch(function (error) {
             console.log("Could not load applications:", error);
+            isGuestPreview = false;
+            applications = [];
+            renderBoard();
         });
 }
 
 function saveApplications() {
     fetch(serverFile, {
         method: "POST",
+        credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(applications)
     })
+        .then(function (response) {
+            if (response.status === 401) {
+                alert("Please log in to save your tracker changes to your account.");
+                loadApplications();
+                return null;
+            }
+            if (!response.ok) {
+                throw new Error("Save failed with status " + response.status);
+            }
+            return response.text();
+        })
         .catch(function (error) {
             console.log("Could not save applications:", error);
         });
 }
-
 
 // ===== helper functions =====
 function formatDate(dateText) {

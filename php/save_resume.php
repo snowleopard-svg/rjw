@@ -217,6 +217,18 @@ if (count($errors) > 0) {
     exit;
 }
 
+$userId = currentUserId();
+if ($userId <= 0) {
+    pageTop("Log in to save", "Log in to save your resume");
+    echo '<p class="resume-notice resume-notice-bad">You can preview and edit your resume as a guest, but you need to log in to save it to your account.</p>' . "\n";
+    echo '<p class="resume-actions">';
+    echo '<a class="resume-btn resume-btn-primary" href="../html/login.html">Log in</a> ';
+    echo '<a class="resume-btn" href="javascript:history.back()">Back to editor</a>';
+    echo "</p>\n";
+    pageBottom();
+    exit;
+}
+
 
 /* ---------- 4. no problems: save to the database ---------- */
 $resumeId = addResume(array(
@@ -236,7 +248,7 @@ $resumeId = addResume(array(
     "education" => $educationRows,
     "experience" => $experienceRows,
     "projects" => $projectRows
-));
+), $userId);
 
 // send the browser to the page that shows the saved resume
 header("Location: view_resumes.php?id=" . $resumeId . "&saved=1");

@@ -3,13 +3,31 @@
 
 require_once "functions.inc.php";
 
+$userId = currentUserId();
+
 // ---------- delete button (sent with POST, before any HTML is printed) ----------
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if ($userId <= 0) {
+        header("Location: ../html/login.html");
+        exit;
+    }
     if (isset($_POST["deleteId"])) {
         $deleteId = (int)$_POST["deleteId"];
-        deleteResume($deleteId);
+        deleteResume($deleteId, $userId);
     }
     header("Location: view_resumes.php?deleted=1");
+    exit;
+}
+
+// ---------- guest check (not logged in) ----------
+if ($userId <= 0) {
+    pageTop("Saved resumes", "Saved resumes", "Log in to view, open, or delete your saved resumes.");
+    echo '<p class="resume-notice resume-notice-bad">Please log in to view your saved resumes.</p>' . "\n";
+    echo '<p class="resume-actions">';
+    echo '<a class="resume-btn resume-btn-primary" href="../html/login.html">Log in</a> ';
+    echo '<a class="resume-btn" href="../html/resume.html">Back to resume builder</a>';
+    echo "</p>\n";
+    pageBottom();
     exit;
 }
 
@@ -25,7 +43,7 @@ function deleteForm($id) {
 
 /* ================= "ARE YOU SURE?" PAGE ================= */
 if (isset($_GET["confirm"])) {
-    $resume = findResume((int)$_GET["confirm"]);
+    $resume = findResume((int)$_GET["confirm"], $userId);
     if ($resume === false) {
         showFatal("That resume was not found.");
     }
@@ -39,7 +57,7 @@ if (isset($_GET["confirm"])) {
 
 /* ================= ONE RESUME ================= */
 if (isset($_GET["id"])) {
-    $resume = findResume((int)$_GET["id"]);
+    $resume = findResume((int)$_GET["id"], $userId);
     if ($resume === false) {
         showFatal("That resume was not found.");
     }
@@ -127,7 +145,7 @@ if (isset($_GET["id"])) {
 
 
 /* ================= LIST OF ALL RESUMES ================= */
-$list = loadResumes();
+$list = loadResumes($userId);
 pageTop("Saved resumes", "Saved resumes", "Open a resume to see it again, or delete the ones you no longer need.");
 
 if (isset($_GET["deleted"])) {

@@ -1,7 +1,15 @@
 <?php
 // functions.inc.php - database and helper functions used by save_resume.php and view_resumes.php
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once "config.inc.php";
+
+function currentUserId() {
+    return isset($_SESSION["user_id"]) ? (int) $_SESSION["user_id"] : 0;
+}
 
 // connect to MySQL once and reuse the connection (PDO = PHP's database tool)
 function getDb() {
@@ -10,7 +18,6 @@ function getDb() {
         try {
             $db = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4",
                           DB_USER, DB_PASS);
-            // make PDO throw an error instead of failing quietly
             $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
             showFatal("Could not connect to the database. Is MySQL running and did you run resume_builder.sql? ("
@@ -20,16 +27,17 @@ function getDb() {
     return $db;
 }
 
-// all resumes, newest first (just the columns the list page needs)
-function loadResumes() {
+// all resumes for this user, newest first
+function loadResumes($userId) {
     try {
-        $stmt = getDb()->query("SELECT id, created_at, full_name, email, template, accent_color
-                                FROM resumes ORDER BY id DESC");
+        $stmt = getDb()->prepare("SELECT id, created_at, full_name, email, template, accent_color
+                                  FROM resumes WHERE user_id = ? ORDER BY id DESC");
+        $stmt->execute(array((int)$userId));
         $list = array();
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $list[] = array(
                 "id" => $row["id"],
-                "createdAt" => substr($row["created_at"], 0, 16),   // drop the seconds
+                "createdAt" => substr($row["created_at"], 0, 16),
                 "fullName" => $row["full_name"],
                 "email" => $row["email"],
                 "template" => $row["template"],
@@ -42,13 +50,12 @@ function loadResumes() {
     }
 }
 
-// one full resume with its schools, jobs and projects (false if there is none)
-function findResume($id) {
+// one full resume owned by $userId with its schools, jobs and projects (false if not found)
+function findResume($id, $userId) {
     try {
         $db = getDb();
-        // ? is a placeholder: PDO puts the value in safely (stops SQL injection)
-        $stmt = $db->prepare("SELECT * FROM resumes WHERE id = ?");
-        $stmt->execute(array($id));
+        $stmt = $db->prepare("SELECT * FROM resumes WHERE id = ? AND user_id = ?");
+        $stmt->execute(array((int)$id, (int)$userId));
         $r = $stmt->fetch(PDO::FETCH_ASSOC);
         if ($r === false) {
             return false;
@@ -76,7 +83,7 @@ function findResume($id) {
         );
 
         $stmt = $db->prepare("SELECT * FROM education WHERE resume_id = ? ORDER BY id");
-        $stmt->execute(array($id));
+        $stmt->execute(array((int)$id));
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $resume["education"][] = array("school" => $row["school"], "degree" => $row["degree"],
                 "start" => $row["start_month"], "end" => $row["end_month"],
@@ -84,7 +91,7 @@ function findResume($id) {
         }
 
         $stmt = $db->prepare("SELECT * FROM experience WHERE resume_id = ? ORDER BY id");
-        $stmt->execute(array($id));
+        $stmt->execute(array((int)$id));
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $resume["experience"][] = array("company" => $row["company"], "role" => $row["role"],
                 "start" => $row["start_month"], "end" => $row["end_month"],
@@ -92,7 +99,7 @@ function findResume($id) {
         }
 
         $stmt = $db->prepare("SELECT * FROM projects WHERE resume_id = ? ORDER BY id");
-        $stmt->execute(array($id));
+        $stmt->execute(array((int)$id));
         foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $resume["projects"][] = array("name" => $row["name"], "link" => $row["link"],
                 "description" => $row["description"]);
@@ -103,22 +110,21 @@ function findResume($id) {
     }
 }
 
-// save a new resume (the same array shape the pages use) and return its new id
-function addResume($resume) {
+// save a new resume for $userId and return its new id
+function addResume($resume, $userId) {
     $db = getDb();
     try {
-        // a transaction = save everything or nothing (no half-saved resumes)
         $db->beginTransaction();
 
         $stmt = $db->prepare("INSERT INTO resumes
-            (created_at, full_name, email, phone, location, linkedin, github, portfolio,
+            (user_id, created_at, full_name, email, phone, location, linkedin, github, portfolio,
              template, accent_color, font_family, font_size, summary, skills)
-            VALUES (NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute(array($resume["fullName"], $resume["email"], $resume["phone"],
+            VALUES (?, NOW(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute(array((int)$userId, $resume["fullName"], $resume["email"], $resume["phone"],
             $resume["location"], $resume["linkedin"], $resume["github"], $resume["portfolio"],
             $resume["template"], $resume["accentColor"], $resume["fontFamily"],
             $resume["fontSize"], $resume["summary"], $resume["skills"]));
-        $id = $db->lastInsertId();   // the id MySQL just gave this resume
+        $id = $db->lastInsertId();
 
         $stmt = $db->prepare("INSERT INTO education
             (resume_id, school, degree, start_month, end_month, gpa, coursework)
@@ -145,27 +151,25 @@ function addResume($resume) {
         $db->commit();
         return $id;
     } catch (PDOException $e) {
-        $db->rollBack();   // undo everything from this save
+        $db->rollBack();
         showFatal("Could not save the resume. (" . $e->getMessage() . ")");
     }
 }
 
-// delete one resume (its schools, jobs and projects go with it: ON DELETE CASCADE)
-function deleteResume($id) {
+// delete one resume only if it belongs to $userId
+function deleteResume($id, $userId) {
     try {
-        $stmt = getDb()->prepare("DELETE FROM resumes WHERE id = ?");
-        $stmt->execute(array($id));
+        $stmt = getDb()->prepare("DELETE FROM resumes WHERE id = ? AND user_id = ?");
+        $stmt->execute(array((int)$id, (int)$userId));
     } catch (PDOException $e) {
         showFatal("Could not delete the resume. (" . $e->getMessage() . ")");
     }
 }
 
-// make text safe to print inside HTML (stops <script> tags from running)
 function clean($text) {
     return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
 }
 
-// read one text field from $_POST (empty text if it is missing)
 function postText($name) {
     if (isset($_POST[$name]) && is_string($_POST[$name])) {
         return trim($_POST[$name]);
@@ -173,7 +177,6 @@ function postText($name) {
     return "";
 }
 
-// read a field sent as name="x[]" (an array in $_POST)
 function postList($name) {
     $list = array();
     if (isset($_POST[$name]) && is_array($_POST[$name])) {
@@ -184,12 +187,10 @@ function postList($name) {
     return $list;
 }
 
-// item number $i of a list, or "" if the list is shorter
 function item($list, $i) {
     return isset($list[$i]) ? $list[$i] : "";
 }
 
-// join the parts that are not empty: array("BEng", "", "OTU") -> "BEng - OTU"
 function joinParts($parts, $separator) {
     $used = array();
     foreach ($parts as $part) {
@@ -200,7 +201,6 @@ function joinParts($parts, $separator) {
     return implode($separator, $used);
 }
 
-// "2024-09" -> "Sep 2024"
 function formatMonth($text) {
     $names = array("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec");
     if ($text == "") {
@@ -217,7 +217,6 @@ function dateRange($start, $end, $noEndText) {
     return formatMonth($start) . " - " . ($end == "" ? $noEndText : formatMonth($end));
 }
 
-// the same three font choices as resume.js
 function fontStack($key) {
     if ($key == "serif") {
         return 'Georgia, "Times New Roman", serif';
@@ -227,7 +226,6 @@ function fontStack($key) {
     return "Arial, Helvetica, sans-serif";
 }
 
-// top and bottom of every PHP page (same look as resume.html)
 function pageTop($title, $heading = "", $intro = "") {
     echo "<!DOCTYPE html>\n";
     echo '<html lang="en">' . "\n";
@@ -245,7 +243,6 @@ function pageTop($title, $heading = "", $intro = "") {
     if ($intro != "") {
         echo '<p class="tab-summary">' . clean($intro) . "</p>\n";
     }
-    // the big rounded panel, same as on the Resume Builder page
     echo '<div class="resume-page">' . "\n";
     echo '<div class="resume-panel">' . "\n";
 }
@@ -258,7 +255,6 @@ function pageBottom() {
     echo "</html>\n";
 }
 
-// show an error page and stop
 function showFatal($message) {
     pageTop("Something went wrong", "Something went wrong");
     echo '<p class="resume-notice resume-notice-bad">' . clean($message) . "</p>\n";
