@@ -3,8 +3,8 @@
 ResTrak is a full-stack web application built to help users create and manage resumes, browse and submit job listings, and track job applications through a central dashboard and workflow tools.
 
 ## Features
-
 | Feature | Description | Key Files |
+| --- | --- | --- |
 | **Central Hub** | Provides navigation across the platform and a central dashboard entry point into the core tools. | `php/shell.php`, `css/layout.css`, `css/variables.css` |
 | **Authentication & Accounts** | Handles user sign-up, login, session state, logout, and auth page styling. | `html/login.html`, `html/signup.html`, `php/login.php`, `php/signup.php`, `php/logout.php`, `php/config.inc.php`, `php/db.php`, `php/functions.inc.php`, `css/auth.css`, `sql/users.sql` |
 | **Resume Builder & Viewer** | Lets users build, save, and view resumes with client-side interactivity and database-backed saving. | `html/resume.html`, `javaScript/resume.js`, `php/save_resumes.php`, `php/view_resumes.php`, `css/resume.css`, `sql/resume_builder.sql` |
